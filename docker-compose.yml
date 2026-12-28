@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: keynook, POSTGRES_PASSWORD: keynook, POSTGRES_DB: keynook }
+    ports: ["5432:5432"]
+    volumes: ["data:/var/lib/postgresql/data"]
+  app:
+    build: .
+    depends_on: [db]
+    environment:
+      DATABASE_URL: postgres://keynook:keynook@db:5432/keynook?sslmode=disable
+    ports: ["8080:8080"]
+volumes:
+  data:
